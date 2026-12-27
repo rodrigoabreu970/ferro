@@ -59,7 +59,7 @@ sample.json=async(p,o={})=>{const{text}=await sample(p,{...o,_j:1}),i=text.searc
 sample.limits=async()=>({tools:true,images:true});
 const baixa={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}};
 const user={id:async()=>ses.user.id,can:async()=>null,isOwner:async()=>{const r=await cli.rpc('e_dono');return r.data===true}};
-window.claude={use:async n=>{await pronto;if(n==='downloads')return baixa;if(!ses)return null;return{db:{doc,collection:p=>col(p)},user,sample:C.ia===false?null:sample}[n]??null}};
+window.FerroServicos={use:async n=>{await pronto;if(n==='downloads')return baixa;if(!ses)return null;return{db:{doc,collection:p=>col(p)},user,sample:C.ia===false?null:sample}[n]??null}};
 
 /* ---------- o que a página Conta usa ---------- */
 const entraCom=async p=>{const r=await cli.auth.signInWithPassword({email:ses.user.email,password:p});if(r.error)throw Error(r.error.code==='invalid_credentials'?'A palavra-passe atual não está certa.':diz(r.error));ses=r.data.session};
@@ -74,7 +74,7 @@ window.FerroNuvem={three:'vendor/three.min.js',fflate:'vendor/fflate.js',get con
 /* ---------- arranque ---------- */
 document.addEventListener('DOMContentLoaded',async()=>{
  if('serviceWorker'in navigator&&isSecureContext)navigator.serviceWorker.register('sw.js').catch(()=>{});
- if(!/^https?:\/\//.test(SB.url||'')||!SB.chave){document.body.insertAdjacentHTML('beforeend','<div id="entrar"><div class="cx st"><h1>Falta configurar</h1><p>Abre o ficheiro config.js e preenche o endereço e a chave pública do teu projeto Supabase. O guia está em LEIA-ME.md.</p></div></div>');document.documentElement.classList.add('fechado');return}
+ if(!/^https?:\/\//.test(SB.url||'')||!SB.chave){document.body.insertAdjacentHTML('beforeend','<div id="entrar"><div class="cx st"><h1>Falta configurar</h1><p>Abre o ficheiro config.js e preenche o endereço e a chave pública do teu projeto Supabase.</p></div></div>');document.documentElement.classList.add('fechado');return}
  const rec=/type=recovery/.test(location.hash+location.search),eh=new URLSearchParams(location.hash.slice(1)),erroL=eh.get('error_code');
  cli=supabase.createClient(SB.url,SB.chave,{auth:{persistSession:true,autoRefreshToken:navigator.onLine,detectSessionInUrl:true,flowType:'implicit',storageKey:'ferro-sessao'}});
  let recu=rec;cli.auth.onAuthStateChange((ev,s)=>{if(ev==='PASSWORD_RECOVERY')recu=true;if(s&&ses)ses=s;if(ev==='SIGNED_OUT'&&ses){ses=null;setTimeout(()=>location.reload(),60)}});
