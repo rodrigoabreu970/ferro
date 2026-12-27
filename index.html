@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://*.supabase.co; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Ferro</title>
+<meta name="description" content="Treino, técnica em 3D, nutrição e treinador de IA, em português.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#08080a">
+<link rel="stylesheet" href="app/estilo.css">
+<link rel="stylesheet" href="site/entrar.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icone-192.png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ferro">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+</head>
+<body>
+<header><div class="w"><a class="logo" href="#hoje"><i></i>Ferro</a><span id="sy" class="sy" role="status" hidden></span><nav id="nav" aria-label="Secções"></nav><a class="btn ic" id="pf" href="#conta" aria-label="Conta"></a></div></header>
+<main id="main"><div class="w band"><p class="mut">A carregar os teus dados…</p></div></main>
+<footer><div class="w">Anatomia: BodyParts3D, © The Database Center for Life Science, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, com alterações. As metas e estimativas não substituem um profissional de saúde. <a href="#suporte">Suporte</a> · <a href="#apoiar">Apoiar o projeto</a></div></footer>
+<dialog id="folha" aria-label="Escolher"></dialog>
+<div id="rest" role="timer" hidden></div><div id="toast" role="status" hidden></div>
+<script src="config.js"></script>
+<script src="vendor/supabase.js"></script>
+<script src="site/nuvem.js"></script>
+<script src="dados/familias.js"></script>
+<script src="dados/exercicios.js"></script>
+
+<script src="dados/alimentos.js"></script>
+<script src="app/treino.js"></script>
+<script src="app/nutricao.js"></script>
+<script src="app/conta.js"></script>
+<script src="app/app.js"></script>
+</body>
+</html>
