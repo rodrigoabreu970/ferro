@@ -369,12 +369,10 @@ sugg:o=>doSugg(o.n,cut(o.sh,300)),
 swapai(o){const k=SW.k,x=S.active.ex[k];run('swap',async signal=>{const r=await sample.json(`${RULES}\n\n${ctx()}\n\nO utilizador quer trocar "${x.n}" (${x.m}, ${x.s}x${x.lo}-${x.hi}). Motivo: ${cut(o.sr,300)||'não disse'}. Dá 4 alternativas para o mesmo efeito que respeitem o motivo e o equipamento. Responde só com um array JSON de ${EXF}`,{signal,cache:false});if(!Array.isArray(r)||!r.length)throw{code:'invalid_json'};if(SW?.k===k)SW.o=r.slice(0,5).map(normEx)})}};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(e.target.closest('a[href^="#"]'))cameIn=true;if(b&&!b.disabled){if(b.dataset.a==='todata')e.preventDefault();A[b.dataset.a](b.dataset.x,b)}});
 document.addEventListener('submit',e=>{e.preventDefault();const o=formObj(e.target),s=e.submitter;if(s?.name)o[s.name]=s.value;else if(e.target.dataset.f==='start')o.how=sample?'ai':'base';F[e.target.dataset.f](o,e.target.dataset.x)});
-let sv;document.addEventListener('input',e=>{const t=e.target;if(T_.input(t)||N_.input(t))return hot();if(t.id==='xq'){FL.q=t.value;relib();return}if(t.id==='scr'){if(P3.v){P3.v.scrub=t.value/100;P3.v.dirty=true;$('pp').innerHTML=ic('play')}return}if(t.dataset.s&&S.active){const[i,k,c]=t.dataset.s.split(',');const st=S.active.ex[i].sets[k];st[c]=c==='kg'?clamp(num(t.value),0,600):Math.round(clamp(num(t.value),0,600));if(c==='kg'&&$('bx'+i)&&st.kg>=20)$('bx'+i).innerHTML=bx(st.kg);clearTimeout(sv);sv=setTimeout(()=>save('active'),600)}hot()});
-document.addEventListener('change',e=>{const t=e.target;if(T_.change(t)||N_.change(t))return hot();if(t.id==='ph'){photo=t.files[0]||null;render()}else if(t.id==='xm'){FL.mv=t.value;relib()}else if(t.id==='xs'){exSel=t.value;charts()}else X.mudou?.(t)});
+let sv;document.addEventListener('input',e=>{const t=e.target;if(T_.input(t)||N_.input(t))return;if(t.id==='xq'){FL.q=t.value;relib();return}if(t.id==='scr'){if(P3.v){P3.v.scrub=t.value/100;P3.v.dirty=true;$('pp').innerHTML=ic('play')}return}if(t.dataset.s&&S.active){const[i,k,c]=t.dataset.s.split(',');const st=S.active.ex[i].sets[k];st[c]=c==='kg'?clamp(num(t.value),0,600):Math.round(clamp(num(t.value),0,600));if(c==='kg'&&$('bx'+i)&&st.kg>=20)$('bx'+i).innerHTML=bx(st.kg);clearTimeout(sv);sv=setTimeout(()=>save('active'),600)}});
+document.addEventListener('change',e=>{const t=e.target;if(T_.change(t)||N_.change(t))return;if(t.id==='ph'){photo=t.files[0]||null;render()}else if(t.id==='xm'){FL.mv=t.value;relib()}else if(t.id==='xs'){exSel=t.value;charts()}else X.mudou?.(t)});
 document.addEventListener('keydown',e=>{if(e.target.id==='q'&&e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();e.target.form.requestSubmit()}});
 addEventListener('hashchange',route);let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{stage();charts()},200)});
-addEventListener('claude:export',e=>{e.detail.setRows?.('#lib',hits().map(x=>({'Exercício':x.n,Grupo:x.g,'Músculos principais':x.p.map(m=>MUSCULOS[m]).join(', '),Equipamento:x.mat,'Nível':NIVEL[x.nv]})));e.detail.setRows?.('#main',S.sessions.flatMap(s=>s.ex.map(x=>({Data:s.d,Treino:s.day,'Exercício':x.n,'Séries':x.sets.map(t=>t.kg+'x'+t.r).join(', ')}))))});
-const hot=()=>window.claude?.hot?.snapshot?.(()=>{keep();return{drafts,day,n:N_.hot()}});
 
 T_=window.FerroTreino(kit);N_=window.FerroNutri(kit);
 /* ---------- conta, ligações, suporte e apoio: app/conta.js ---------- */
@@ -389,7 +387,7 @@ addEventListener('online',()=>loaded?flush():refaz());
 /* ---------- arranque ---------- */
 async function boot(d){Object.assign(drafts,d?.drafts||{});if(d?.day)day=d.day;N_.volta(d?.n);
 const h=location.hash.slice(1);if(h.startsWith('ex-')&&POR_ID[h.slice(3)]){view='ex';exId=h.slice(3)}else if(NAV.some(x=>x[0]===h)||OUTRAS.includes(h)||SUB[h]&&h!=='ex')view=h;
-const C=window.claude,use=n=>C?.use?C.use(n).catch(()=>null):Promise.resolve(null);
+const C=window.FerroServicos,use=n=>C?.use?C.use(n).catch(()=>null):Promise.resolve(null);
 use('sample').then(async s=>{sample=s;if(s)caps=await s.limits().catch(()=>null);render()});use('downloads').then(s=>{baixar=s;if(view==='conta')render()});
 const slow=setTimeout(()=>{if(mode==='load')$('main').innerHTML='<div class="w band"><p>Ainda a tentar chegar aos teus dados. Verifica a ligação.</p></div>'},10000);
 const[u,D]=await Promise.all([use('user'),use('db')]);user=u;me=u?await u.id?.().catch(()=>null):null;const pode=u?.can?await u.can('data.write').catch(()=>null):null;
@@ -404,5 +402,5 @@ else{$('main').innerHTML='<div class="w band st"><h1>Não consegui abrir os teus
 else{abreLocal();motivo=D&&me?'leitura':''}
 clearTimeout(slow);if(S.profile&&!S.plan)S.plan=basePlan(S.profile);const hh=location.hash.slice(1);if(hh.startsWith('ex-')&&POR_ID[hh.slice(3)]){view='ex';exId=hh.slice(3)}render();X.entrar?.(view)}
 document.fonts?.ready.then(()=>charts());
-window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+boot();
 }
