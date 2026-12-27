@@ -1,27 +1,36 @@
 # Ferro
 
-App web de treino e nutrição, em português. Mostra cada exercício em 3D, com os músculos trabalhados em destaque.
+App web de treino e nutrição, em português, que mostra cada exercício em 3D com os músculos trabalhados em destaque.
 
 **[Abrir a app](https://rodrigoabreu970.github.io/ferro/)** (dá para experimentar sem conta)
 
 ![Biblioteca de exercícios da Ferro, com demonstrações em 3D](imagem.jpg)
 
-## O que faz
+## O problema
 
-- **Biblioteca:** 128 exercícios em 3D, com filtros por músculo, técnica e erros a evitar
-- **Treino:** planos à medida do objetivo e do material disponível, registo de treinos e histórico
+Quem treina sem acompanhamento nem sempre sabe se está a executar bem um movimento ou que músculo está a trabalhar. A Ferro mostra as duas coisas em 3D e junta no mesmo sítio o plano de treino, os registos e a alimentação.
+
+## Funcionalidades
+
+- **Biblioteca:** 128 exercícios animados em 3D, com técnica, erros a evitar e filtros por músculo e equipamento
+- **Treino:** planos conforme o objetivo, os dias e o material disponível, com registo de séries e histórico
 - **Nutrição:** metas diárias, tabela de alimentos, receitas, água e peso corporal
-- **Conta:** os dados ficam na nuvem ou, sem conta, só no teu browser
+- **Texto livre:** escreves "150 g de arroz e uma maçã" e a app encontra os alimentos na tabela
+- **Conta opcional:** dados na nuvem ou só no teu browser
+- **Instalável:** depois da primeira visita, a app abre sem internet
 
-## Como foi feito
+## Desafios técnicos
 
-| Parte | Tecnologia |
+| Desafio | Solução |
 |---|---|
-| Interface | HTML, CSS e JavaScript, sem framework |
-| Demonstrações 3D | Three.js |
-| Contas e base de dados | Supabase (PostgreSQL), com regras para cada utilizador só aceder aos seus dados |
+| Animar 128 exercícios sem gravar uma animação para cada um | Cada movimento é descrito pela posição inicial e final. A cinemática inversa calcula os braços e as pernas pelo meio. |
+| Mostrar o músculo que trabalha | O modelo está dividido em grupos musculares, que mudam de cor conforme o exercício. |
+| Guardar dados pessoais de várias pessoas | A base de dados tem regras por linha (Row Level Security): cada utilizador só acede aos seus registos. |
+| Funcionar com má ligação no ginásio | Um service worker guarda os ficheiros da app no aparelho. |
 
-### Organização do código
+## Tecnologias
+
+HTML, CSS e JavaScript sem framework, Three.js, Supabase (PostgreSQL e autenticação) e Service Worker.
 
 | Pasta | Conteúdo |
 |---|---|
@@ -31,7 +40,9 @@ App web de treino e nutrição, em português. Mostra cada exercício em 3D, com
 | `site/` | Início de sessão e sincronização |
 | `vendor/` | Bibliotecas externas |
 
-Desenvolvido por [Rodrigo Abreu](https://github.com/rodrigoabreu970) com apoio de IA (Claude).
+## Funcionalidades de IA (Beta)
+
+> A versão Beta inclui um treinador com IA, criação de planos a partir de texto e análise de refeições. Estas funcionalidades dependem de uma API externa que ainda não está ativa na versão pública. Tudo o que está descrito acima funciona sem elas.
 
 ## Créditos
 
@@ -42,4 +53,4 @@ As metas e estimativas não substituem um profissional de saúde.
 
 ## Direitos
 
-Código publicado para consulta. Todos os direitos reservados, exceto nos componentes de terceiros, que mantêm as suas licenças.
+Projeto de [Rodrigo Abreu](https://github.com/rodrigoabreu970). Código publicado para consulta. Todos os direitos reservados, exceto nos componentes de terceiros, que mantêm as suas licenças.
