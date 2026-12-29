@@ -1,14 +1,14 @@
-# Ferro
+# RA Fitness
 
 App web de treino e nutrição, em português, que mostra cada exercício em 3D com os músculos trabalhados em destaque.
 
 **[Abrir a app](https://rodrigoabreu970.github.io/ferro/)** (dá para experimentar sem conta)
 
-![Biblioteca de exercícios da Ferro, com demonstrações em 3D](imagem.jpg)
+![Biblioteca de exercícios da RA Fitness, com demonstrações em 3D](imagem.jpg)
 
 ## O problema
 
-Quem treina sem acompanhamento nem sempre sabe se está a executar bem um movimento ou que músculo está a trabalhar. A Ferro mostra as duas coisas em 3D e junta no mesmo sítio o plano de treino, os registos e a alimentação.
+Quem treina sem acompanhamento nem sempre sabe se está a executar bem um movimento ou que músculo está a trabalhar. A RA Fitness mostra as duas coisas em 3D e junta no mesmo sítio o plano de treino, os registos e a alimentação.
 
 ## Funcionalidades
 
